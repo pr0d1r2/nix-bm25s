@@ -10,6 +10,33 @@
 
 Nix package for [bm25s](https://github.com/xhluca/bm25s) — fast BM25 implementation using sparse matrices. Pre-built binaries served via [cachix](https://pr0d1r2.cachix.org).
 
+## Architecture
+
+```mermaid
+flowchart LR
+    nixpkgs["nixpkgs"] --> flake["nix-bm25s flake"]
+    source["bm25s source"] --> flake
+    flake --> package["bm25s package"]
+    package --> cache["Cachix binary cache"]
+```
+
+The flake combines pinned nixpkgs with the bm25s source to produce the package
+for each supported system. Successful builds can be served from Cachix.
+
+## Development architecture
+
+```mermaid
+flowchart TD
+    flake["nix-bm25s flake"] --> shell["development shell"]
+    lefthook["nix-lefthook"] --> shell
+    package["bm25s package"] --> shell
+    shell --> checks["quality checks"]
+    shell --> build["local build and development"]
+```
+
+The development shell provides the package together with the generated
+lefthook checks used to validate changes.
+
 ## Usage
 
 ### As a flake input
