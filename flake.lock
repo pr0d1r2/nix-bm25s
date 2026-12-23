@@ -55,7 +55,6 @@
         "nix-lefthook-unit-coverage-src": "nix-lefthook-unit-coverage-src",
         "nix-lefthook-yamllint-src": "nix-lefthook-yamllint-src",
         "nixpkgs": [
-          "nixpkgs-lock",
           "nixpkgs"
         ],
         "nixpkgs-lock": [
